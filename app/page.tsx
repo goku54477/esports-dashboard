@@ -153,6 +153,7 @@ export default function Dashboard() {
 
   const fetchPositions = useCallback(async () => {
     try {
+      console.log('Fetching from:', `${API_BASE_URL}/api/positions`);
       const res = await fetch(`${API_BASE_URL}/api/positions`, {
         cache: 'no-store',
       });
@@ -162,6 +163,7 @@ export default function Dashboard() {
       setLastUpdate(fmtTime(json.timestamp));
       setError(null);
     } catch (err) {
+      console.error('Fetch error:', err);
       setError(err instanceof Error ? err.message : 'Fetch failed');
     } finally {
       setLoading(false);
