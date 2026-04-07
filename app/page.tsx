@@ -155,6 +155,9 @@ export default function Dashboard() {
     try {
       const res = await fetch(`${API_BASE_URL}/api/positions`, {
         cache: 'no-store',
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+        },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json: ApiData = await res.json();
